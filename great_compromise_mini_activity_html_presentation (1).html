@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Great Compromise Mini‑Activity (10 minutes)</title>
+  <style>
+    :root{
+      --bg:#0b1220; --panel:#111a2b; --ink:#e8eefc; --muted:#a9b6d3; --accent:#86b7ff; --accent2:#8ef6d3; --danger:#ff8a8a;
+    }
+    html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;}
+    body{background:linear-gradient(160deg,var(--bg),#0a0f1a 60%);color:var(--ink);}
+    .wrap{max-width:960px;margin:0 auto;padding:32px 20px;}
+    .title{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 8px;font-weight:800;}
+    .subtitle{color:var(--muted);margin:0 0 24px;}
+    .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+    .card{background:linear-gradient(180deg,var(--panel),#0c1424);border:1px solid #1e2a44;border-radius:16px;padding:18px 18px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);} 
+    .card h2{margin:0 0 8px;font-size:20px}
+    .card p{margin:8px 0;color:var(--muted)}
+    .badge{display:inline-block;font-size:12px;padding:4px 10px;border-radius:99px;background:#0f1b33;border:1px solid #203258;color:#cfe0ff;margin-bottom:10px}
+    .steps{counter-reset:step}
+    .step{position:relative;padding-left:52px;margin:16px 0 8px}
+    .step:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#284a8f,#1e386d);color:white;font-weight:700;border:1px solid #2c4b86;box-shadow:inset 0 -3px 8px rgba(0,0,0,.35)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:10px;background:#0f1b33;border:1px solid #213258;margin:2px 6px 2px 0}
+    details{border:1px solid #233454;border-radius:12px;overflow:hidden}
+    summary{cursor:pointer;list-style:none;padding:12px 14px;background:#0f1730;font-weight:700}
+    details > div{padding:12px 14px}
+    .roles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .role{border:1px dashed #2b3f66;border-radius:14px;padding:12px}
+    .role h3{margin:0 0 6px;font-size:16px}
+    .frames{background:#0f1730;border:1px solid #283b61;border-radius:12px;padding:12px}
+    .frames li{margin:6px 0}
+    .timer{display:flex;align-items:center;gap:12px;margin:14px 0}
+    .time{font-variant-numeric:tabular-nums;font-size:28px;font-weight:800;padding:6px 12px;border-radius:10px;background:#0f1b33;border:1px solid #213258}
+    .btn{appearance:none;background:linear-gradient(180deg,#3b82f6,#2456a8);color:white;border:none;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(59,130,246,.35)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .accent{color:var(--accent)}
+    .callout{border-left:4px solid var(--accent2);padding:10px 12px;background:#0f1b33;border-radius:8px;margin:10px 0}
+    .exit{display:grid;gap:10px}
+    .mono{font-family:ui-monospace,Menlo,Consolas,monospace;color:#d5e1ff}
+    .print-hint{color:#a9b6d3;font-size:13px}
+    @media print{
+      body{background:#fff;color:#111}
+      .card,details,.frames,.role,.callout{background:#fff;border-color:#ccc;box-shadow:none}
+      .title{color:#111}
+      .subtitle{color:#333}
+      .btn,.timer{display:none}
+      .badge{background:#eee;border-color:#ccc;color:#222}
+      .pill{background:#f4f6f8;border-color:#ddd}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 class="title">The Great Compromise Mini‑Activity</h1>
+    <p class="subtitle">Student‑facing directions • ~10 minutes • Constitutional Convention simulation</p>
+
+    <div class="grid">
+      <section class="card">
+        <span class="badge">Objective</span>
+        <h2>What you’ll do</h2>
+        <p>Work in quick groups to understand the debate between large and small states, propose a solution, and explain why compromise mattered at the Convention.</p>
+        <div class="callout"><strong>Essential Question:</strong> What happened at the Constitutional Convention, and how did delegates resolve conflicts?</div>
+      </section>
+      <section class="card">
+        <span class="badge">Pacing</span>
+        <h2>Built‑in Timer</h2>
+        <p>Use the 10‑minute timer to stay on track.</p>
+        <div class="timer">
+          <div class="time" id="clock">10:00</div>
+          <button class="btn" id="start">Start</button>
+          <button class="btn" id="reset" disabled>Reset</button>
+        </div>
+        <p class="print-hint">Printing? The timer hides on paper. Keep this page open during the activity.</p>
+      </section>
+    </div>
+
+    <section class="card steps">
+      <span class="badge">Directions</span>
+      <h2>Activity Flow</h2>
+
+      <div class="step">
+        <h3>Quick Review (2 minutes)</h3>
+        <p>With your partner, discuss:<br><span class="pill">What is the <span class="accent">Great Compromise</span>?</span> <span class="pill">How does it balance power?</span></p>
+        <details>
+          <summary>Need a hint?</summary>
+          <div>Think: two houses in Congress, one based on population (House) and one with equal state votes (Senate).</div>
+        </details>
+      </div>
+
+      <div class="step">
+        <h3>Form Groups & Roles (3 minutes)</h3>
+        <p>Count off by 3s to make three groups. Read your role card and prepare your position.</p>
+        <div class="roles">
+          <div class="role">
+            <h3>Group 1 — Large States (Virginia Plan)</h3>
+            <ul>
+              <li>Goal: Representation by <em>population</em>.</li>
+              <li>Argument: Big states have more people → more seats.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <h3>Group 2 — Small States (New Jersey Plan)</h3>
+            <ul>
+              <li>Goal: <em>Equal</em> representation for each state.</li>
+              <li>Argument: Protect small‑state voice and fairness.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <h3>Group 3 — Peacemakers (Compromise Team)</h3>
+            <ul>
+              <li>Goal: Design a <strong>workable compromise</strong>.</li>
+              <li>Must address both representation and choosing the executive.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="frames">
+          <strong>Sentence Frames</strong>
+          <ul>
+            <li>“We believe states should be represented by <span class="mono">_____</span> because <span class="mono">_____</span>.”</li>
+            <li>“This is fair because <span class="mono">_____</span>.” / “This is unfair because <span class="mono">_____</span>.”</li>
+            <li>“For choosing the executive, we propose <span class="mono">_____</span> so that <span class="mono">_____</span>.”</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <h3>Hold the Convention (3 minutes)</h3>
+        <p>
+          Each group gets the mic:
+        </p>
+        <ul>
+          <li><strong>Large States</strong>: 30 seconds</li>
+          <li><strong>Small States</strong>: 30 seconds</li>
+          <li><strong>Peacemakers</strong>: 60 seconds (present your compromise)</li>
+        </ul>
+        <details>
+          <summary>Compromise Checklist</summary>
+          <div>
+            <ul>
+              <li>Two‑house legislature?</li>
+              <li>House by population, Senate equal by state?</li>
+              <li>How is the executive chosen and accountable?</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="step">
+        <h3>Exit Ticket (2 minutes)</h3>
+        <div class="exit">
+          <label>
+            1) The Great Compromise was important because
+            <textarea rows="2" style="width:100%;border-radius:10px;border:1px solid #2a3d63;background:#0f1730;color:var(--ink);padding:10px" placeholder="it balanced …"></textarea>
+          </label>
+          <label>
+            2) If I were a delegate, I would have voted to
+            <textarea rows="2" style="width:100%;border-radius:10px;border:1px solid #2a3d63;background:#0f1730;color:var(--ink);padding:10px" placeholder="… because …"></textarea>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <span class="badge">Optional</span>
+      <h2>Peanuts‑Style Caption Panel</h2>
+      <p>Sketch a single panel and add a speech bubble explaining the compromise (e.g., “Two houses—fair for big and small!”). Keep it simple—labels and arrows work!</p>
+    </section>
+
+    <p class="subtitle" style="margin-top:22px">Inspired by our reading on the Constitutional Convention.</p>
+  </div>
+
+  <script>
+    (function(){
+      let total = 10*60; // seconds
+      let t = total; let id=null; const clock=document.getElementById('clock');
+      const start=document.getElementById('start'); const reset=document.getElementById('reset');
+      function render(){ const m=Math.floor(t/60).toString().padStart(2,'0'); const s=(t%60).toString().padStart(2,'0'); clock.textContent=`${m}:${s}`; }
+      function tick(){ if(t>0){ t--; render(); } else { clearInterval(id); id=null; start.disabled=false; reset.disabled=false; clock.style.borderColor='var(--danger)'; clock.style.color='var(--danger)'; }
+      }
+      start.addEventListener('click',()=>{ if(id) return; id=setInterval(tick,1000); start.disabled=true; reset.disabled=false; });
+      reset.addEventListener('click',()=>{ if(id){ clearInterval(id); id=null; } t=total; render(); start.disabled=false; reset.disabled=true; clock.style.borderColor=''; clock.style.color=''; });
+      render();
+    })();
+  </script>
+</body>
+</html>
